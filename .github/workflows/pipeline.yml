@@ -111,7 +111,7 @@ jobs:
 
       # Build único da imagem
       - name: Build Docker Image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: .
           tags: analysis-image
@@ -143,7 +143,7 @@ jobs:
 
       # Build final e push
       - name: Build & Push Final Docker Image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v6
         with:
           context: .
           push: true
