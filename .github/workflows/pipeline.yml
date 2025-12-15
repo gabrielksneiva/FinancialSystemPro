@@ -83,7 +83,7 @@ jobs:
           TOTAL=$(go tool cover -func=coverage.out | awk '/total:/ {gsub("%","",$3); print $3}')
           echo "Coverage: $TOTAL% (required: ${COVERAGE_MIN}%)"
           awk -v total="$TOTAL" -v thr="${COVERAGE_MIN}" 'BEGIN{ if (total < thr) exit 1 }'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: coverage
           path: coverage.out
@@ -136,7 +136,7 @@ jobs:
         run: |
           go install github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod@latest
           $HOME/go/bin/cyclonedx-gomod mod -licenses -output bom.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: sbom
           path: bom.json
